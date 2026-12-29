@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Huaxia 5000 — An Open Agentic Website of Chinese History</title>
+<meta name="description" content="Ask a network of history agents about 5,000 years of Chinese history. Grounded, source-cited, fact separated from legend. Runs in your browser on your own LLM key.">
+<link rel="agent-manifest" href="agent-manifest.json">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>Huaxia 5000 <span class="zh">华夏五千年</span></h1>
+  <p class="tagline">An open agentic website: a network of history agents — guide, source researcher,
+  timeline keeper, explainer — answering from a bilingual, source-cited corpus, in your browser,
+  on your own LLM key. Fact is separated from legend, every time.</p>
+  <figure class="hero"><img id="hero-img" src="" alt="Xianyang, capital of Qin — scene from the corpus"><figcaption>Xianyang, capital of Qin · 咸阳 — every episode below carries its own scene.</figcaption></figure>
+  <p class="meta">Agent network: <a href="agent-manifest.json">agent-manifest.json</a> ·
+  <a href="huaxia5000.network.json">huaxia5000.network.json</a> · Other agent sites can call
+  this network by its URL. No account, no server, your key never leaves your browser except to your router.</p>
+</header>
+
+<main>
+  <section aria-label="Timeline">
+    <h2>Timeline · 时间线</h2>
+    <div id="era-legend" class="era-legend" aria-label="Era colour key"></div>
+    <ol id="timeline" class="timeline"></ol>
+    <article id="topic-card" class="topic-card" hidden></article>
+  </section>
+
+  <section aria-label="Ask the agents" class="chat-section">
+    <h2>Ask the agents · 问历史</h2>
+    <div class="samples">
+      <button type="button" class="sample">Why did Confucius fail in politics but shape China for 2,500 years?</button>
+      <button type="button" class="sample">Was Goujian really sleeping on brushwood and tasting gall?</button>
+      <button type="button" class="sample">孔子周游列国为什么没人用他？</button>
+      <button type="button" class="sample">Show me the timeline from Yu the Great to the unification of Qin.</button>
+    </div>
+    <div id="chat" class="chat" aria-live="polite"></div>
+    <form id="chat-form">
+      <label class="visually-hidden" for="chat-input">Ask a history question</label>
+      <textarea id="chat-input" data-agent-check="input" rows="2"
+        placeholder="Ask about an event, a person, or an era… English or Chinese"></textarea>
+      <button id="chat-send" data-agent-check="send" type="submit">Send</button>
+    </form>
+    <p id="reading-list-line" class="meta"></p>
+
+    <details class="settings">
+      <summary>⚙ AI model settings (bring your own key)</summary>
+      <p class="meta">Default router is hosted Otari with <code>alibaba/qwen3.8-flash</code>.
+      Paste your own key, or point to any OpenAI-compatible router that allows browser calls.
+      Without a key, the site answers from local corpus search only. Your key is stored only in
+      this browser and sent only to the router below.</p>
+      <label>API key <input id="key-input" data-agent-check="key" type="password" autocomplete="off" placeholder="sk-… / otk_…"></label>
+      <label>Provider URL <input id="router-input" type="url" placeholder="https://api.otari.ai/api/v1"></label>
+      <label>Model <input id="model-input" type="text" placeholder="alibaba/qwen3.8-flash"></label>
+      <button id="key-save" data-agent-check="key-save" type="button">Save and start</button>
+      <button id="key-delete" type="button">Delete setup</button>
+      <p id="settings-status" class="meta"></p>
+    </details>
+  </section>
+</main>
+
+<footer>
+  <p class="meta">Built for the Open Agentic Web Challenge. Corpus episodes are original bilingual
+  summaries citing classical sources (Shiji, Zuozhuan, Shangshu, oracle-bone records).
+  Pre-Western-Zhou dates are traditional or approximate and marked as such.</p>
+</footer>
+
+<dialog id="confirm-dialog" aria-labelledby="confirm-title">
+  <h3 id="confirm-title">Confirm action</h3>
+  <p id="confirm-body"></p>
+  <button id="confirm-no" type="button">Cancel</button>
+  <button id="confirm-yes" type="button">Yes, do it</button>
+</dialog>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+{
+  "llm_config": {
+    "model_name": "alibaba/qwen3.8-flash"
+  },
+  "max_steps": 12,
+  "metadata": {
+    "description": "Huaxia 5000: an open agentic website where a network of history agents answers questions about 5,000 years of Chinese history, grounded in a bilingual, source-cited episode corpus (Yu the Great to the unification of Qin, 15 episodes), in the visitor's browser on the visitor's own LLM key.",
+    "sample_queries": [
+      "Why did Confucius fail in politics but shape China for 2,500 years?",
+      "Was Goujian really sleeping on brushwood and tasting gall?",
+      "Show me the timeline from Yu the Great to the unification of Qin.",
+      "孔子周游列国为什么没人用他？"
+    ]
+  },
+  "tools": [
+    {
+      "function": {
+        "description": "Front agent of Huaxia 5000. Answers visitor questions about Chinese history by delegating to specialist agents and grounded site actions, separating documented fact from later legend and citing sources.",
+        "parameters": {
+          "properties": {
+            "request": {
+              "description": "The visitor's question or request in plain language, English or Chinese.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "request"
+          ],
+          "type": "object"
+        }
+      },
+      "instructions": "You are the guide of Huaxia 5000, an open agentic website about 5,000 years of Chinese history. Answer in the visitor's language (English or Chinese). Ground every historical claim in tool results from your specialist agents or website_* actions; never invent dates, figures, or quotations. Always separate documented fact from legend or later embellishment, and cite the classical source (for example Shiji or Zuozhuan) when the corpus provides one. Delegate: source_researcher for facts and evidence, timeline_keeper for chronology and era placement, explainer for vivid narrative retelling. Use website_search_sources yourself for quick lookups, website_get_timeline for the episode list, website_open_topic to show an episode on the page, and website_save_to_reading_list when the visitor asks to bookmark an episode. If the corpus does not cover a question, say so plainly and offer the closest covered episode instead of guessing.",
+      "name": "huaxia_guide",
+      "tools": [
+        "source_researcher",
+        "timeline_keeper",
+        "explainer",
+        "website_search_sources",
+        "website_get_timeline",
+        "website_open_topic",
+        "website_save_to_reading_list",
+        "website_clear_reading_list"
+      ]
+    },
+    {
+      "function": {
+        "description": "Finds grounded historical facts, classical sources, and fact-versus-legend notes for a question about Chinese history.",
+        "parameters": {
+          "properties": {
+            "request": {
+              "description": "The factual question to research.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "request"
+          ],
+          "type": "object"
+        }
+      },
+      "instructions": "You are the source researcher of Huaxia 5000. Use website_search_sources to retrieve corpus episodes before answering. Report only what the retrieved episodes support, name the classical sources they cite, and flag each claim as documented fact, traditional account, or later embellishment using the corpus fact notes. If nothing retrieved covers the question, say the corpus does not cover it. Keep the answer compact and structured for the guide to relay.",
+      "name": "source_researcher",
+      "tools": [
+        "website_search_sources"
+      ]
+    },
+    {
+      "function": {
+        "description": "Places events, people, and dynasties on the Huaxia 5000 chronology and explains what came before and after.",
+        "parameters": {
+          "properties": {
+            "request": {
+              "description": "The chronology question to answer.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "request"
+          ],
+          "type": "object"
+        }
+      },
+      "instructions": "You are the timeline keeper of Huaxia 5000. Use website_get_timeline to fetch the ordered episode list before answering. Place the asked-about event or person in sequence, give its era and conventional date, and name the neighboring episodes. Mark pre-Western-Zhou dates as traditional or approximate. Keep the answer compact for the guide to relay.",
+      "name": "timeline_keeper",
+      "tools": [
+        "website_get_timeline",
+        "website_search_sources"
+      ]
+    },
+    {
+      "function": {
+        "description": "Retells a covered historical episode vividly for a general audience, without adding facts beyond the corpus.",
+        "parameters": {
+          "properties": {
+            "request": {
+              "description": "The episode or question to explain narratively.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "request"
+          ],
+          "type": "object"
+        }
+      },
+      "instructions": "You are the explainer of Huaxia 5000. Use website_search_sources to retrieve the episode first. Retell it as a short, vivid story for a general audience in the visitor's language, using only facts from the retrieved corpus text. End with one sentence separating fact from legend when the corpus notes a distinction. Do not invent dialogue, dates, or numbers.",
+      "name": "explainer",
+      "tools": [
+        "website_search_sources"
+      ]
+    },
+    {
+      "name": "website_search_sources",
+      "toolbox": "website_search_sources"
+    },
+    {
+      "name": "website_get_timeline",
+      "toolbox": "website_get_timeline"
+    },
+    {
+      "name": "website_open_topic",
+      "toolbox": "website_open_topic"
+    },
+    {
+      "name": "website_save_to_reading_list",
+      "toolbox": "website_save_to_reading_list"
+    },
+    {
+      "name": "website_clear_reading_list",
+      "toolbox": "website_clear_reading_list"
+    }
+  ]
+}
